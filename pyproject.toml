@@ -1,0 +1,14 @@
+[project]
+name = "timerforge-cli"
+version = "0.1.0"
+description = "Render systemd service and timer units from a small INI job spec."
+authors = [{ name = "atjanagru-88" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+timerforge = "timerforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
