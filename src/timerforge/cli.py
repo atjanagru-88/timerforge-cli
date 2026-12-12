@@ -29,6 +29,11 @@ def build_parser() -> argparse.ArgumentParser:
         action='store_true',
         help='print units to stdout instead of writing them',
     )
+    parser.add_argument(
+        '--check',
+        action='store_true',
+        help='validate the spec and print the schedule, writing nothing',
+    )
     return parser
 
 
@@ -39,6 +44,10 @@ def main(argv: list[str] | None = None) -> int:
     except SpecError as exc:
         print(f'timerforge: {exc}', file=sys.stderr)
         return 2
+
+    if args.check:
+        print(f'{spec.timer_name}: {spec.on_calendar}')
+        return 0
 
     if args.print_only:
         for name, text in render_units(spec).items():
